@@ -7,17 +7,20 @@ import {
 } from "react";
 import { usePathname } from "expo-router";
 import { useScrollContext } from "../../contexts/ScrollContext";
-import { BlogData, blogData } from "../../features/blog/data/posts";
+import { blogData } from "../../features/blog/data/posts";
 import {
   useProfileFlowDispatch,
   useProfileFlowState,
 } from "../../features/profile/flow";
-import { useBeforeAndAfter } from "src/hooks/useBeforeAndAfter";
 
 const FOOTER_INITIAL_HEIGHT_PX = 320;
 const DEFAULT_SECTION_OFFSET_PX = 80;
 const MAIN_SCROLL_CONTAINER_ID = "new-main-page-scroll-container";
 const SECTION_WRAPPER_CLASSES = "py-12 md:py-20 px-4 relative min-h-screen";
+
+const LATEST_BLOG = [...blogData].sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+)[0];
 
 function easeIn(t: number): number {
   return t * t;
@@ -54,13 +57,6 @@ export const useMainPageController = () => {
     ],
     [],
   );
-
-  const {output: latestBlog, setBefore, setAfter, setWhen} = useBeforeAndAfter<BlogData>();
-  setWhen(new Date("2026-03-18 09:00"));
-  setBefore(blogData.find((blog) => blog.title === "The Zero Sudoku") ?? blogData[0]);
-  setAfter(Object.values(blogData).sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  )[0] ?? blogData[0]);
 
   const structuredData = useMemo(
     () => [
@@ -311,7 +307,7 @@ export const useMainPageController = () => {
     footerExpansionFactor,
     footerInitialHeightPx: FOOTER_INITIAL_HEIGHT_PX,
     keywords,
-    latestBlog,
+    latestBlog: LATEST_BLOG,
     mainScrollContainerId: MAIN_SCROLL_CONTAINER_ID,
     scrollContainerRef,
     sectionWrapperClasses: SECTION_WRAPPER_CLASSES,
