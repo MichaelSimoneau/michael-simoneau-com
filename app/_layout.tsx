@@ -10,9 +10,6 @@ import { CaptionsViewportProvider } from '../src/ui/players/CaptionsViewportProv
 import '../src/index.css';
 
 const GA_MEASUREMENT_ID = 'G-58WTRZHT0B';
-const AmaLauncher = lazy(() =>
-  import('../src/features/ama/components/AmaLauncher').then((module) => ({ default: module.AmaLauncher })),
-);
 const CaptionsViewportOverlay = lazy(() =>
   import('../src/ui/players/CaptionsViewportOverlay').then((module) => ({
     default: module.CaptionsViewportOverlay,
@@ -108,9 +105,6 @@ export default function RootLayout() {
             <CaptionsViewportProvider>
               <CookieNotice />
               {shouldMountDeferredUi ? (
-                <Suspense fallback={null}>
-                  <AmaLauncher />
-                </Suspense>
               ) : null}
               <div className="app-shell">
                 <main className="app-main">
