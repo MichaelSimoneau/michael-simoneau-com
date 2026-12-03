@@ -1,10 +1,8 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { PlaylistAudioPlayer } from "../../../ui/players/PlaylistAudioPlayer";
 import type { BlogData } from "../../blog/data/posts";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { cleanPlaylist } from "../../../data/playlists";
 import { AmaEmbedded } from "../../ama/components";
 
 interface HeroSectionProps {
@@ -28,8 +26,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ featuredBlog }) => {
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.2 }}
         className="text-center z-10"
@@ -373,19 +371,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ featuredBlog }) => {
           </div>
         </motion.div>
       )}
-
-      <motion.div
-        className={`${heroPanelWidthClass} z-10`}
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-      >
-        <PlaylistAudioPlayer
-          tracks={cleanPlaylist}
-          defaultPlaylistTitle="Learn About Michael Simoneau"
-        />
-      </motion.div>
 
       <motion.div
         className={`${heroPanelWidthClass} z-10 mt-8`}
