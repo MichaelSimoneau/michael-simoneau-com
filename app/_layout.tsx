@@ -104,8 +104,6 @@ export default function RootLayout() {
           <BeforeAndAfterProvider>
             <CaptionsViewportProvider>
               <CookieNotice />
-              {shouldMountDeferredUi ? (
-              ) : null}
               <div className="app-shell">
                 <main className="app-main">
                   <Slot />

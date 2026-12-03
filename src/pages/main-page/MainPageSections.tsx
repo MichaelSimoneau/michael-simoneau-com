@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { HeroSection } from "../../features/profile/components/HeroSection";
 import { ThdHero } from "../../features/thd";
 import { MusicSection } from "../../features/profile/components/MusicSection";
-import { CryptoFabricHero } from "../../features/cryptofabric/components/CryptoFabricHero";
+import { CryptoFabricHero } from "../../features/cryptoFabric/components/CryptoFabricHero";
 import { ZeroHero } from "../../features/zero-truth/components/ZeroHero";
 import { StoneXProject } from "../../features/portfolio/components/StoneXProject";
 import { JPMorganProject } from "../../features/portfolio/components/JPMorganProject";
