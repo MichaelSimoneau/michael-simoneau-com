@@ -275,6 +275,12 @@ export const blogData: BlogData[] = [
       createParagraph(
         "I have solved the universe, and this architecture is the physical manifestation of that solution. Action is a deterministic consequence of validated intent, occurring only when the internal view matches the external reality perfectly. We do not negotiate truth; we observe its convergence."
       ),
+      createParagraph(
+        "Think of zero as a reading, not a full description of the system. On a balance scale, an empty pair of pans can be written as **(0, 0)**. Put twenty pounds on each side and the state is **(20, 20)**. Both have a difference of zero. Keep the pair, though, and you can tell an empty scale from a loaded one. That’s what I want Tensor Zero to capture: balance without throwing away what’s in balance."
+      ),
+      createParagraph(
+        "Here’s the matrix version. **I** leaves a vector unchanged; **−I** reverses it. They’re different operations, but their sum is the zero matrix: **I + (−I) = 0**. Keeping **(I, −I)** preserves the information that the sum leaves out. This is an illustration using ordinary algebra, not a claim that the identity matrix is itself zero."
+      ),
       createHeading("2. The Trinity of Nothingness: The Three Tensor Zeros", 2),
       createParagraph(
         "To calibrate the system, one must first recognize that \"Nothing\" is not a singular void. The Null foundation of the Zeroth Dimension is comprised of three distinct forms of Zero, synthesized through the technical requirements of the Modulo 3 Invariant."
