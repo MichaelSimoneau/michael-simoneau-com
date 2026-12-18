@@ -393,7 +393,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ featuredBlog }) => {
                   Ask About Michael Simoneau...
                 </h3>
                 <p className="text-sm text-gray-300">
-                  Click to {isAmaExpanded ? "Close" : "Ask Me Anything..."}.
+                  AI assistant about Michael.
                 </p>
               </div>
               <motion.span
